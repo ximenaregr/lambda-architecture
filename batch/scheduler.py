@@ -41,8 +41,11 @@ def ejecutar_batch_processor():
             print(resultado.stdout)
         if resultado.stderr:
             print(f"[WARNING/ERROR]:\n{resultado.stderr}")
-            
-        print("[SCHEDULER] Procesamiento histórico completado. Esperando siguiente ciclo...")
+
+        if resultado.returncode != 0:
+            print(f"[SCHEDULER] ERROR ({resultado.returncode}): falló el procesador Batch.")
+        else:
+            print("[SCHEDULER] OK (0): terminó el subproceso Batch.")
         
     except Exception as e:
         print(f"[SCHEDULER] Error al ejecutar el script batch: {e}")
